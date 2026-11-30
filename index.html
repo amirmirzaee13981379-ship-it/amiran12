@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b5121b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>کارتخوان امیران | مدیریت مالی</title>
+<style>
+:root{--red:#b5121b;--red2:#e11d2e;--ink:#18181b;--muted:#71717a;--bg:#f4f4f5;--card:#fff;--line:#e4e4e7;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(140deg,#870b13,#c51622 65%,#ed2939);color:white;padding:18px 16px 25px;border-radius:0 0 25px 25px;box-shadow:0 5px 18px #7f1d1d25}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:54px;height:54px;flex:none;background:#fff;border-radius:15px;display:grid;place-items:center;color:var(--red);font-weight:900;font-size:23px;box-shadow:0 4px 14px #0002}.brand-title{font-weight:900;font-size:20px;letter-spacing:-.5px}.brand-sub{font-size:11px;opacity:.9;margin-top:5px}
+main{max-width:780px;margin:auto;padding:13px 13px 35px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #00000008}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted);font-size:11px;line-height:1.8}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+nav{display:flex;gap:7px;overflow:auto;padding:3px 0 8px;scrollbar-width:none}nav button{white-space:nowrap}
+button{border:0;border-radius:11px;background:var(--red);color:white;padding:11px 14px;font:inherit;font-size:12px;cursor:pointer}
+button.secondary{background:#f4f4f5;color:#27272a;border:1px solid var(--line)}button.dark{background:#27272a}button.danger{background:#991b1b}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d4d4d8;border-radius:10px;font:inherit;font-size:13px;background:white;margin-top:5px;color:#18181b}
+input:focus,select:focus,textarea:focus{outline:2px solid #fecaca;border-color:#dc2626}
+label{display:block;font-size:12px;color:#52525b;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.kpi small{color:var(--muted);font-size:10px}.kpi strong{display:block;font-size:17px;margin-top:7px;overflow-wrap:anywhere}
+.hidden{display:none!important}.pill{font-size:10px;background:#fee2e2;color:#991b1b;padding:5px 8px;border-radius:30px}
+.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.amount{font-weight:bold;direction:ltr;display:inline-block}
+.profit{color:var(--green)}.warning{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;font-size:11px;line-height:1.9}
+.field-note{font-size:10px;color:#71717a;margin-top:3px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}.brand-title{font-size:18px}}
+@media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="mark"><svg viewBox="0 0 64 64" width="42" height="42" aria-label="لوگوی کارتخوان امیران"><rect x="8" y="5" width="48" height="54" rx="9" fill="#b5121b"/><rect x="14" y="11" width="36" height="27" rx="4" fill="#fff"/><path d="M20 31V18h5l7 8 7-8h5v13h-5v-6l-7 7-7-7v6z" fill="#b5121b"/><circle cx="32" cy="48" r="3" fill="#fff"/><path d="M21 55h22" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><div class="brand-title">کارتخوان امیران</div><div class="brand-sub">سامانه مدیریت مالی و حسابداری کسب‌وکار</div></div></div>
+</header>
+<main>
+<section id="login" class="card">
+<h2>ورود به مدیریت مالی امیران</h2>
+<p class="muted">ورود مدیر امیران؛ در اولین ورود یک رمز دلخواه برای همین گوشی بسازید.</p>
+<input id="loginUser" type="hidden" value="09100018194"><label>رمز مدیریت<input id="loginPass" type="password" autocomplete="current-password" placeholder="رمز عبور دلخواه"></label>
+
+<button id="loginBtn">ورود / ساخت رمز اولیه</button>
+<p class="muted">اطلاعات فقط روی همین گوشی ذخیره می‌شود و برنامه بدون اینترنت هم کار می‌کند. از بخش پشتیبان می‌توانی فایل بکاپ بگیری.</p>
+</section>
+<section id="app" class="hidden">
+<div class="card row between"><div><b id="welcome"></b><div class="muted" id="role"></div></div><button class="secondary" id="logout">خروج</button></div>
+<nav>
+<button data-tab="dashboard">داشبورد</button><button data-tab="sale">فروش کارتخوان</button><button data-tab="repair">تعمیرات</button><button data-tab="cafe">کافی‌نت</button><button data-tab="expenses">هزینه‌ها</button><button data-tab="insurance">بیمه ازکی</button><button data-tab="investment">سرمایه‌گذاری</button><button data-tab="withdrawal">برداشت شخصی</button><button data-tab="records">سوابق</button><button data-tab="reports">گزارش ماهانه</button><button data-tab="backup">پشتیبان</button>
+</nav>
+<section id="dashboard" class="tab">
+<div class="kpis">
+<div class="kpi"><small>سود فروش کارتخوان</small><strong id="kSale">۰</strong></div>
+<div class="kpi"><small>سود تعمیرات</small><strong id="kRepair">۰</strong></div>
+<div class="kpi"><small>سود کافی‌نت</small><strong id="kCafe">۰</strong></div>
+<div class="kpi"><small>سود خالص تخمینی</small><strong id="kNet">۰</strong></div>
+</div>
+<div class="card"><h2>خلاصه ماه جاری</h2><div id="dashSummary" class="muted"></div></div>
+<div class="warning">تاریخ‌ها را شمسی و به شکل سال/ماه/روز وارد کنید؛ مبالغ را به تومان وارد کنید. بهای خرید دستگاه و هزینه قطعه، هزینه مستقیم همان فروش یا تعمیر هستند و در محاسبه سود همان بخش کسر می‌شوند؛ آن‌ها را دوباره در هزینه‌های جاری وارد نکنید. بیمه ازکی طبق فایل اکسل بدون هزینه پیش‌فرض محاسبه می‌شود.</div>
+</section>
+<section id="sale" class="tab hidden">
+<div class="card"><h2>ثبت فروش دستگاه کارتخوان</h2><p class="muted">سود فروش = مبلغ فروش کل − بهای خرید کل دستگاه‌ها − هزینه مستقیم</p>
+<div class="grid2">
+<label>تاریخ<input id="s_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>شماره فاکتور<input id="s_invoice" placeholder="شماره فاکتور"></label>
+<label>مدل دستگاه<input id="s_model" placeholder="مثلاً i80 4G"></label><label>تعداد دستگاه<input id="s_qty" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>مبلغ فروش کل (تومان)<input id="s_sale" type="number" min="0" inputmode="numeric" placeholder="مبلغ کل فروش"></label><label>بهای خرید کل (تومان)<input id="s_buy" type="number" min="0" inputmode="numeric" placeholder="مبلغ خرید دستگاه"></label>
+<label>هزینه مستقیم (تومان)<input id="s_direct" type="number" min="0" inputmode="numeric" placeholder="ارسال یا هزینه مستقیم"></label><label>نام مشتری<input id="s_customer" placeholder="نام مشتری"></label>
+</div><label>توضیحات<textarea id="s_notes" rows="2"></textarea></label>
+<div class="row between"><b>سود این فروش: <span id="s_profit" class="profit">۰ تومان</span></b><button id="saveSale">ثبت فروش</button></div>
+</div></section>
+<section id="repair" class="tab hidden">
+<div class="card"><h2>ثبت تعمیرات کارتخوان</h2><p class="muted">سود تعمیر = مبلغ دریافتی − هزینه قطعه − سایر هزینه مستقیم</p>
+<div class="grid2">
+<label>تاریخ پذیرش<input id="r_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>شماره سفارش<input id="r_order" placeholder="شماره سفارش"></label>
+<label>مدل دستگاه<input id="r_model" placeholder="مدل دستگاه"></label><label>شرح خرابی / خدمت<input id="r_fault" placeholder="مثلاً تعویض سوکت شارژ"></label>
+<label>مبلغ دریافتی (تومان)<input id="r_received" type="number" min="0" inputmode="numeric" placeholder="اجرت و دریافتی"></label><label>هزینه قطعه استفاده‌شده (تومان)<input id="r_part" type="number" min="0" inputmode="numeric" placeholder="قیمت قطعه مصرفی"></label>
+<label>سایر هزینه مستقیم (تومان)<input id="r_direct" type="number" min="0" inputmode="numeric" placeholder="هزینه جانبی"></label><label>وضعیت<select id="r_status"><option>تحویل شد</option><option>در حال تعمیر</option><option>آماده تحویل</option><option>لغو شد</option></select></label>
+</div><label>توضیحات<textarea id="r_notes" rows="2"></textarea></label>
+<div class="row between"><b>سود این تعمیر: <span id="r_profit" class="profit">۰ تومان</span></b><button id="saveRepair">ثبت تعمیر</button></div>
+</div></section>
+<section id="cafe" class="tab hidden">
+<div class="card"><h2>ثبت درآمد کافی‌نت</h2><p class="muted">سود خدمت = درآمد − هزینه مستقیم</p>
+<div class="grid2">
+<label>تاریخ<input id="c_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>نوع خدمت<input id="c_service" placeholder="مثلاً ثبت‌نام یا پرینت"></label>
+<label>تعداد / نوبت<input id="c_qty" type="number" min="1" value="1"></label><label>درآمد (تومان)<input id="c_income" type="number" min="0" inputmode="numeric"></label>
+<label>هزینه مستقیم (تومان)<input id="c_cost" type="number" min="0" inputmode="numeric"></label><label>نام مشتری / شناسه<input id="c_customer"></label>
+</div><label>توضیحات<textarea id="c_notes" rows="2"></textarea></label>
+<div class="row between"><b>سود این خدمت: <span id="c_profit" class="profit">۰ تومان</span></b><button id="saveCafe">ثبت خدمت</button></div>
+</div></section>
+<section id="expenses" class="tab hidden">
+<div class="card"><h2>ثبت هزینه‌های جاری کسب‌وکار</h2><p class="muted">هزینه‌های غیرمستقیم مثل اجاره، قبوض، اینترنت، تبلیغات و لوازم مصرفی را اینجا ثبت کنید.</p>
+<div class="grid2">
+<label>تاریخ<input id="e_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>دسته هزینه<input id="e_category" placeholder="اجاره، اینترنت، قبض..."></label>
+<label>شرح هزینه<input id="e_desc"></label><label>مبلغ (تومان)<input id="e_amount" type="number" min="0" inputmode="numeric"></label>
+<label>تکرار / دوره<select id="e_repeat"><option>یک‌بار</option><option>روزانه</option><option>ماهانه</option><option>سالانه</option></select></label><label>پرداخت‌شده؟<select id="e_paid"><option>بله</option><option>خیر</option></select></label>
+</div><label>توضیحات<textarea id="e_notes" rows="2"></textarea></label><button id="saveExpense">ثبت هزینه</button>
+</div></section>
+<section id="insurance" class="tab hidden">
+<div class="card"><h2>ثبت فروش بیمه ازکی</h2><p class="muted">درآمد این بخش برابر کمیسیون دریافتی است؛ هزینه‌ای به‌صورت پیش‌فرض از آن کسر نمی‌شود.</p>
+<div class="grid2">
+<label>تاریخ صدور<input id="i_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>شماره بیمه‌نامه / شناسه<input id="i_policy"></label>
+<label>نوع بیمه<input id="i_type" placeholder="شخص ثالث، بدنه، درمان..."></label><label>تعداد<input id="i_qty" type="number" min="1" value="1"></label>
+<label>مبلغ حق بیمه (تومان)<input id="i_premium" type="number" min="0" inputmode="numeric"></label><label>کمیسیون دریافتی (تومان)<input id="i_commission" type="number" min="0" inputmode="numeric"></label>
+<label>نام مشتری<input id="i_customer"></label>
+</div><label>توضیحات<textarea id="i_notes" rows="2"></textarea></label><button id="saveInsurance">ثبت بیمه‌نامه</button>
+</div></section>
+<section id="investment" class="tab hidden">
+<div class="card"><h2>ثبت سرمایه‌گذاری اولیه</h2><p class="muted">رهن، دکور و تجهیزات را اینجا ثبت کنید؛ در سود ماهانه جاری کسر نمی‌شوند.</p>
+<div class="grid2">
+<label>تاریخ<input id="v_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>شرح<input id="v_desc" placeholder="رهن، دکور، تجهیزات..."></label>
+<label>مبلغ (تومان)<input id="v_amount" type="number" min="0" inputmode="numeric"></label><label>نوع<select id="v_type"><option>رهن قابل استرداد</option><option>دکور و تجهیزات</option><option>سایر سرمایه‌گذاری</option></select></label>
+</div><label>توضیحات<textarea id="v_notes" rows="2"></textarea></label><button id="saveInvestment">ثبت سرمایه‌گذاری</button>
+</div></section>
+<section id="withdrawal" class="tab hidden"><div class="card"><h2>ثبت برداشت شخصی</h2><p class="muted">برداشت شخصی از صندوق ثبت می‌شود اما از سود کسب‌وکار کسر نمی‌شود.</p><div class="grid2"><label>تاریخ<input id="w_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۹"></label><label>مبلغ برداشت (تومان)<input id="w_amount" type="number" min="1" inputmode="numeric"></label></div><label>شرح برداشت<input id="w_desc" placeholder="مثلاً برداشت شخصی"></label><button id="saveWithdrawal">ثبت برداشت</button></div></section>
+<section id="records" class="tab hidden"><div class="card"><div class="row between"><h2>سوابق ثبت‌شده</h2><select id="filterType" style="width:auto"><option value="all">همه بخش‌ها</option><option value="sale">فروش کارتخوان</option><option value="repair">تعمیرات</option><option value="cafe">کافی‌نت</option><option value="expense">هزینه‌ها</option><option value="insurance">بیمه ازکی</option><option value="investment">سرمایه‌گذاری</option><option value="withdrawal">برداشت شخصی</option></select></div><div id="recordList" class="muted">هنوز موردی ثبت نشده است.</div></div></section>
+<section id="reports" class="tab hidden"><div class="card"><h2>گزارش ماهانه مطابق اکسل</h2><label>ماه گزارش<input id="reportMonth" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹"></label><div id="reportOutput"></div></div></section>
+<section id="backup" class="tab hidden"><div class="card"><h2>پشتیبان‌گیری</h2><p class="muted">برای انتقال اطلاعات به گوشی دیگر، فایل پشتیبان را دریافت و در گوشی مقصد بازیابی کنید.</p><button id="backupBtn">دریافت فایل پشتیبان</button><label>بازیابی فایل پشتیبان<input type="file" id="restoreFile" accept="application/json"></label><button class="secondary" id="csvBtn">خروجی CSV همه بخش‌ها</button><button class="danger" id="clearData">حذف همه اطلاعات ثبت‌شده</button></div></section>
+</section>
+</main>
+<script>
+const users={"09100018194":"مدیر امیران"};
+const types={sale:"فروش کارتخوان",repair:"تعمیرات",cafe:"کافی‌نت",expense:"هزینه جاری",insurance:"بیمه ازکی",investment:"سرمایه‌گذاری",withdrawal:"برداشت شخصی"};
+let current=null, rows=JSON.parse(localStorage.getItem("amiran_v2_rows")||"[]"), creds=JSON.parse(localStorage.getItem("amiran_v2_creds")||"{}");
+const $=id=>document.getElementById(id), n=id=>Number($(id).value||0), val=id=>$(id).value.trim(), fmt=x=>Number(x||0).toLocaleString("fa-IR");
+const localNow=new Date(); const today=`${localNow.getFullYear()}-${String(localNow.getMonth()+1).padStart(2,"0")}-${String(localNow.getDate()).padStart(2,"0")}`;
+function g2j(iso){
+ const [gy,gm,gd]=iso.split("-").map(Number);
+ const d=new Date(Date.UTC(gy,gm-1,gd));
+ const parts=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"UTC"}).formatToParts(d);
+ const get=t=>parts.find(p=>p.type===t).value;
+ return `${get("year")}/${get("month")}/${get("day")}`;
+}
+function j2g(j){
+ const m=String(j||"").trim().replaceAll("-","/").split("/");
+ if(m.length!==3) throw new Error("تاریخ را به شکل سال/ماه/روز شمسی وارد کنید.");
+ const jy=Number(m[0]), jm=Number(m[1]), jd=Number(m[2]);
+ if(!jy||jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30)) throw new Error("تاریخ شمسی معتبر نیست.");
+ // Jalali to Gregorian conversion (Borkowski-style arithmetic)
+ let jy2=jy-979, days=365*jy2+Math.floor(jy2/33)*8+Math.floor((jy2%33+3)/4);
+ for(let i=1;i<jm;i++) days += i<=6?31:30;
+ days += jd-1;
+ let gday=days+79, gy=1600+400*Math.floor(gday/146097);
+ gday%=146097;
+ let leap=true;
+ if(gday>=36525){gday--;gy+=100*Math.floor(gday/36524);gday%=36524;if(gday>=365)gday++;}
+ gy+=4*Math.floor(gday/1461);gday%=1461;
+ if(gday>=366){leap=false;gday--;gy+=Math.floor(gday/365);gday%=365;}
+ const mdays=[0,31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ let gm=1;while(gm<=12&&gday>=mdays[gm]){gday-=mdays[gm];gm++;}
+ const pad=n=>String(n).padStart(2,"0");
+ return `${gy}-${pad(gm)}-${pad(gday+1)}`;
+}
+function digits(s){return String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));}
+function validJDate(s){try{let clean=digits(s).replaceAll("-","/");let iso=j2g(clean);if(g2j(iso)!==clean)throw new Error("تاریخ شمسی معتبر نیست؛ روز آخر اسفند را بررسی کنید.");return iso}catch(e){alert(e.message);return null}}
+function setJDate(id){$(id).value=g2j(today)}
+["s_date","r_date","c_date","e_date","i_date","v_date","w_date"].forEach(setJDate);
+$("reportMonth").value=g2j(today).slice(0,7);
+function save(){localStorage.setItem("amiran_v2_rows",JSON.stringify(rows))}
+function add(type,obj){if(!obj.date)return;rows.unshift({id:Date.now()+Math.random(),type,...obj,by:current,createdAt:new Date().toISOString()});save();renderAll();alert("اطلاعات با موفقیت ثبت شد.");}
+function total(arr,key){return arr.reduce((a,x)=>a+Number(x[key]||0),0)}
+function monthRows(m){m=digits(m).replaceAll("-","/");return rows.filter(x=>x.date&&g2j(x.date).slice(0,7)===m)}
+function profits(arr){return {sale:total(arr.filter(x=>x.type==="sale"),"profit"),repair:total(arr.filter(x=>x.type==="repair"),"profit"),cafe:total(arr.filter(x=>x.type==="cafe"),"profit"),insurance:total(arr.filter(x=>x.type==="insurance"),"commission"),expenses:total(arr.filter(x=>x.type==="expense"&&x.paid!=="خیر"),"amount")}}
+$("loginBtn").onclick=()=>{let u=$("loginUser").value,p=$("loginPass").value;if(!p){alert("رمز عبور را وارد کنید.");return}if(!creds[u]){creds[u]=p;localStorage.setItem("amiran_v2_creds",JSON.stringify(creds));alert("رمز اولیه روی این دستگاه تنظیم شد؛ حالا دوباره ورود را بزنید.");return}if(creds[u]!==p){alert("رمز عبور اشتباه است.");return}current=u;$("login").classList.add("hidden");$("app").classList.remove("hidden");$("welcome").textContent="خوش آمدی، "+users[u];$("role").textContent=u==="09100018194"?"مدیر اصلی":"کاربر ثبت اطلاعات";renderAll()};
+$("logout").onclick=()=>{current=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginPass").value=""};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");if(b.dataset.tab==="records")renderRecords();if(b.dataset.tab==="reports")renderReport()});
+function live(ids,fn){ids.forEach(id=>$(id).addEventListener("input",fn))}
+live(["s_sale","s_buy","s_direct"],()=>$("s_profit").textContent=fmt(n("s_sale")-n("s_buy")-n("s_direct"))+" تومان");
+live(["r_received","r_part","r_direct"],()=>$("r_profit").textContent=fmt(n("r_received")-n("r_part")-n("r_direct"))+" تومان");
+live(["c_income","c_cost"],()=>$("c_profit").textContent=fmt(n("c_income")-n("c_cost"))+" تومان");
+$("saveSale").onclick=()=>{if(!val("s_model")||n("s_sale")<=0){alert("مدل دستگاه و مبلغ فروش را وارد کنید.");return}add("sale",{date:validJDate(val("s_date")),invoice:val("s_invoice"),model:val("s_model"),qty:n("s_qty")||1,sale:n("s_sale"),buy:n("s_buy"),direct:n("s_direct"),profit:n("s_sale")-n("s_buy")-n("s_direct"),customer:val("s_customer"),notes:val("s_notes")})};
+$("saveRepair").onclick=()=>{if(!val("r_model")||n("r_received")<=0){alert("مدل دستگاه و مبلغ دریافتی را وارد کنید.");return}add("repair",{date:validJDate(val("r_date")),order:val("r_order"),model:val("r_model"),fault:val("r_fault"),received:n("r_received"),part:n("r_part"),direct:n("r_direct"),profit:n("r_received")-n("r_part")-n("r_direct"),status:val("r_status"),notes:val("r_notes")})};
+$("saveCafe").onclick=()=>{if(!val("c_service")||n("c_income")<=0){alert("نوع خدمت و درآمد را وارد کنید.");return}add("cafe",{date:validJDate(val("c_date")),service:val("c_service"),qty:n("c_qty")||1,income:n("c_income"),cost:n("c_cost"),profit:n("c_income")-n("c_cost"),customer:val("c_customer"),notes:val("c_notes")})};
+$("saveExpense").onclick=()=>{if(!val("e_category")||n("e_amount")<=0){alert("دسته هزینه و مبلغ را وارد کنید.");return}add("expense",{date:validJDate(val("e_date")),category:val("e_category"),description:val("e_desc"),amount:n("e_amount"),repeat:val("e_repeat"),paid:val("e_paid"),notes:val("e_notes")})};
+$("saveInsurance").onclick=()=>{if(!val("i_type")||n("i_commission")<0){alert("نوع بیمه را وارد کنید.");return}add("insurance",{date:validJDate(val("i_date")),policy:val("i_policy"),insuranceType:val("i_type"),qty:n("i_qty")||1,premium:n("i_premium"),commission:n("i_commission"),customer:val("i_customer"),notes:val("i_notes")})};
+$("saveInvestment").onclick=()=>{if(!val("v_desc")||n("v_amount")<=0){alert("شرح و مبلغ سرمایه‌گذاری را وارد کنید.");return}add("investment",{date:validJDate(val("v_date")),description:val("v_desc"),amount:n("v_amount"),investmentType:val("v_type"),notes:val("v_notes")})};
+function renderAll(){let m=g2j(today).slice(0,7),a=monthRows(m),p=profits(a),net=p.sale+p.repair+p.cafe+p.insurance-p.expenses;$("kSale").textContent=fmt(p.sale);$("kRepair").textContent=fmt(p.repair);$("kCafe").textContent=fmt(p.cafe);$("kNet").textContent=fmt(net);$("dashSummary").innerHTML=`تعداد فروش دستگاه: <b>${fmt(total(a.filter(x=>x.type==="sale"),"qty"))}</b><br>تعداد تعمیرات: <b>${fmt(a.filter(x=>x.type==="repair").length)}</b><br>تعداد خدمات کافی‌نت: <b>${fmt(total(a.filter(x=>x.type==="cafe"),"qty"))}</b><br>کمیسیون بیمه ازکی: <b>${fmt(p.insurance)} تومان</b><br>هزینه‌های جاری پرداخت‌شده: <b>${fmt(p.expenses)} تومان</b><br>سود خالص تخمینی: <b class="profit">${fmt(net)} تومان</b>`}
+function detail(x){switch(x.type){case"sale":return `مدل: ${x.model} | تعداد: ${fmt(x.qty)} | فروش: ${fmt(x.sale)} | بهای خرید: ${fmt(x.buy)} | هزینه مستقیم: ${fmt(x.direct)} | سود: ${fmt(x.profit)}`;case"repair":return `مدل: ${x.model} | دریافتی: ${fmt(x.received)} | قطعه: ${fmt(x.part)} | سایر هزینه: ${fmt(x.direct)} | سود: ${fmt(x.profit)} | ${x.status}`;case"cafe":return `${x.service} | تعداد: ${fmt(x.qty)} | درآمد: ${fmt(x.income)} | هزینه مستقیم: ${fmt(x.cost)} | سود: ${fmt(x.profit)}`;case"expense":return `${x.category} | ${x.description||""} | مبلغ: ${fmt(x.amount)} | ${x.repeat} | پرداخت: ${x.paid}`;case"insurance":return `${x.insuranceType} | تعداد: ${fmt(x.qty)} | حق بیمه: ${fmt(x.premium)} | کمیسیون: ${fmt(x.commission)}`;case"investment":return `${x.description} | ${x.investmentType} | مبلغ: ${fmt(x.amount)}`;case"withdrawal":return `${x.description||"برداشت شخصی"} | مبلغ: ${fmt(x.amount)} تومان (خارج از محاسبه سود)`}}
+function renderRecords(){let f=$("filterType").value,a=rows.filter(x=>f==="all"||x.type===f);$("recordList").innerHTML=a.length?a.map(x=>`<div class="entry"><div class="row between"><b>${types[x.type]}</b><span class="pill">${g2j(x.date)}</span></div><div class="muted">${detail(x)}</div>${x.customer?`<div class="muted">مشتری: ${x.customer}</div>`:""}${x.notes?`<div class="muted">توضیحات: ${x.notes}</div>`:""}<div class="row between muted"><span>ثبت‌کننده: ${users[x.by]||x.by}</span><button class="danger" onclick="removeRow('${x.id}')">حذف</button></div></div>`).join(""):"موردی برای نمایش وجود ندارد."}
+window.removeRow=id=>{if(confirm("این ردیف حذف شود؟")){rows=rows.filter(x=>String(x.id)!==String(id));save();renderAll();renderRecords()}};
+$("filterType").onchange=renderRecords;
+function renderReport(){let m=digits($("reportMonth").value||g2j(today).slice(0,7)).replaceAll("-","/"),a=monthRows(m),p=profits(a),gross=p.sale+p.repair+p.cafe+p.insurance,net=gross-p.expenses;$("reportOutput").innerHTML=`<div class="kpis"><div class="kpi"><small>سود فروش کارتخوان</small><strong>${fmt(p.sale)}</strong></div><div class="kpi"><small>سود تعمیرات</small><strong>${fmt(p.repair)}</strong></div><div class="kpi"><small>سود کافی‌نت</small><strong>${fmt(p.cafe)}</strong></div><div class="kpi"><small>کمیسیون بیمه ازکی</small><strong>${fmt(p.insurance)}</strong></div></div><div class="entry">جمع سود همه بخش‌ها قبل از هزینه‌های جاری: <b>${fmt(gross)} تومان</b></div><div class="entry">هزینه‌های جاری پرداخت‌شده: <b>${fmt(p.expenses)} تومان</b></div><div class="entry">سود خالص کل کارتخوان امیران: <b class="profit">${fmt(net)} تومان</b></div><div class="entry">تعداد دستگاه فروخته‌شده: <b>${fmt(total(a.filter(x=>x.type==="sale"),"qty"))}</b></div><div class="entry">تعداد تعمیرات: <b>${fmt(a.filter(x=>x.type==="repair").length)}</b></div><div class="entry">تعداد خدمات کافی‌نت: <b>${fmt(total(a.filter(x=>x.type==="cafe"),"qty"))}</b></div><div class="entry">تعداد بیمه‌نامه: <b>${fmt(total(a.filter(x=>x.type==="insurance"),"qty"))}</b></div><div class="muted">سرمایه‌گذاری اولیه، رهن و برداشت شخصی در سود خالص ماهانه کسر نشده‌اند.</div>`}
+$("reportMonth").onchange=renderReport;
+function download(content,name,type){if(window.AmiranNative){const bytes=new TextEncoder().encode(content);let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));AmiranNative.saveFile(btoa(binary),name,type);return}let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$("backupBtn").onclick=()=>download(JSON.stringify({rows,creds,format:"amiran-v2"},null,2),"پشتیبان-مدیریت-مالی-امیران.json","application/json");
+$("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let z=JSON.parse(await f.text());if(!Array.isArray(z.rows))throw 0;rows=z.rows;save();renderAll();alert("بازیابی اطلاعات انجام شد.")}catch{alert("فایل پشتیبان معتبر نیست.")}};
+$("csvBtn").onclick=()=>{let cols=["تاریخ","بخش","شرح","مبلغ/درآمد","هزینه خرید یا قطعه","هزینه مستقیم","سود/کمیسیون","تعداد","ثبت‌کننده"];let out=[cols,...rows.map(x=>[g2j(x.date),types[x.type],detail(x),x.sale||x.received||x.income||x.amount||x.commission||"",x.buy||x.part||x.cost||"",x.direct||"",x.profit||x.commission||"",x.qty||"",users[x.by]||x.by])];let csv="\ufeff"+out.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");download(csv,"گزارش-مدیریت-مالی-امیران.csv","text/csv;charset=utf-8")};
+$("clearData").onclick=()=>{if(current!=="09100018194"){alert("فقط مدیر اصلی مجاز است.");return}if(confirm("تمام سوابق ثبت‌شده حذف شوند؟")){rows=[];save();renderAll();renderRecords()}};
+$("saveWithdrawal").onclick=()=>{if(n("w_amount")<=0){alert("مبلغ برداشت را وارد کنید.");return}add("withdrawal",{date:validJDate(val("w_date")),amount:n("w_amount"),description:val("w_desc")})};
+
+</script></body></html>
