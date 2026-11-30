@@ -1,3 +1,7 @@
-plugins {
-    id 'com.android.application' version '8.7.3' apply false
+plugins { id 'com.android.application' }
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+android {
+    namespace 'ir.amiran.accounting'
+    compileSdk 35
+    defaultConfig { applicationId 'ir.amiran.accounting'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0.0' }
 }
