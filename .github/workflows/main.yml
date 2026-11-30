@@ -1,4 +1,3 @@
-
 name: Build Amiran Android APK
 
 on:
@@ -12,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -21,15 +20,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Find and extract Android source
+      - name: Extract Android project
         run: |
           mkdir -p android-source
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
-          if [ -z "$ZIP_FILE" ]; then
-            echo "Android source ZIP not found"
-            exit 1
-          fi
-          unzip -q "$ZIP_FILE" -d android-source
+          unzip -q Amiran_Accounting_Source.zip -d android-source
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -37,18 +31,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: |
-          SETTINGS=$(find android-source -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
-          if [ -z "$SETTINGS" ]; then
-            echo "Gradle project not found"
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$SETTINGS")
-          gradle -p "$PROJECT_DIR" assembleDebug
+        run: gradle -p android-source assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Amiran-Accounting-APK
-          path: android-source/**/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          path: android-source/app/build/outputs/apk/debug/*.apk
